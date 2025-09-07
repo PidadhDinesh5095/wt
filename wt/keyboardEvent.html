@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Keyboard Events</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    #status {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h3>Type something in the input box</h3>
+
+  <input type="text"
+         onkeydown="showKeyDown(event)"
+         onkeyup="showKeyUp(event)"
+         onkeypress="showKeyPress(event)"
+         placeholder="Start typing..." />
+
+  <p id="status"></p>
+
+  <script>
+    function showKeyDown(e) {
+      document.getElementById("status").innerText = "Key Down: " + e.key;
+    }
+
+    function showKeyUp(e) {
+      document.getElementById("status").innerText = "Key Up: " + e.key;
+    }
+
+    function showKeyPress(e) {
+      document.getElementById("status").innerText = "Key Pressed: " + e.key;
+    }
+  </script>
+
+</body>
+</html>

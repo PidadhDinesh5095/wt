@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration</title>
+  <style>
+    body{font-family:Arial;background:#f0f4f8;display:flex;justify-content:center;padding:20px}
+    form{background:#fff;padding:20px;border-radius:10px;box-shadow:0 0 10px #ccc;width:350px}
+    label{display:block;margin:8px 0 4px}
+    input,select,textarea{width:100%;padding:6px;margin-bottom:8px}
+    .err{color:red;font-size:14px;margin-bottom:8px}
+    button{width:100%;padding:8px;background:#0077ff;color:#fff;border:none;border-radius:5px}
+  </style>
+</head>
+<body>
+<form id="regForm">
+  <h2>Register</h2>
+  <label>First Name</label><input type="text" id="fname">
+  <label>Last Name</label><input type="text" id="lname">
+  <label>Email</label><input type="email" id="email">
+  <label>Password</label><input type="password" id="pass">
+  <label>Confirm Password</label><input type="password" id="cpass">
+  <label>Gender</label>
+  <input type="radio" name="gen" value="M">Male
+  <input type="radio" name="gen" value="F">Female
+  <label>DOB</label><input type="date" id="dob">
+  <label>Country</label>
+  <select id="country"><option value="">--Select--</option><option>India</option><option>USA</option></select>
+  <label>Hobbies</label>
+  <input type="checkbox" name="h" value="Reading">Reading
+  <input type="checkbox" name="h" value="Sports">Sports
+  <label>Address</label><textarea id="addr"></textarea>
+  <div class="err" id="err"></div>
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("regForm").onsubmit=function(e){
+  e.preventDefault();
+  let err="",f=document;
+  if(!f.getElementById("fname").value||!f.getElementById("lname").value||
+     !f.getElementById("email").value||!f.getElementById("pass").value||
+     !f.getElementById("cpass").value||!f.querySelector("input[name=gen]:checked")||
+     !f.getElementById("dob").value||!f.getElementById("country").value||
+     !f.querySelector("input[name=h]:checked")||!f.getElementById("addr").value){
+       err="⚠️ All fields required";
+  }else if(f.getElementById("pass").value!==f.getElementById("cpass").value){
+       err="⚠️ Passwords do not match";
+  }
+  document.getElementById("err").innerText=err;
+  if(!err){alert("✅ Registration Successful!");this.reset();}
+}
+</script>
+</body>
+</html>

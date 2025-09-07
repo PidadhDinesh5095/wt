@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Date Formats</title>
+</head>
+<body>
+  <h2>Current Date in Different Formats</h2>
+
+  <p id="format1"></p>
+  <p id="format2"></p>
+  <p id="format3"></p>
+
+  <h2>Parsed Date from String (2015-03-25)</h2>
+  <p id="demo"></p>
+
+  <script>
+    const date = new Date();
+
+    const mmddyyyy = (date.getMonth() + 1).toString().padStart(2, '0') + "/" +
+                     date.getDate().toString().padStart(2, '0') + "/" +
+                     date.getFullYear();
+
+    const ddmmyyyy = date.getDate().toString().padStart(2, '0') + "-" +
+                     (date.getMonth() + 1).toString().padStart(2, '0') + "-" +
+                     date.getFullYear();
+
+    const yyyymmdd = date.getFullYear() + "/" +
+                     (date.getMonth() + 1).toString().padStart(2, '0') + "/" +
+                     date.getDate().toString().padStart(2, '0');
+
+    const d = new Date("2015-03-25");
+    const parsedDate = d.getDate().toString().padStart(2, '0') + "-" +
+                       (d.getMonth() + 1).toString().padStart(2, '0') + "-" +
+                       d.getFullYear();
+
+    document.getElementById("format1").innerText = "MM/DD/YYYY: " + mmddyyyy;
+    document.getElementById("format2").innerText = "DD-MM-YYYY: " + ddmmyyyy;
+    document.getElementById("format3").innerText = "YYYY/MM/DD: " + yyyymmdd;
+    document.getElementById("demo").innerText = "Parsed Date: " + parsedDate;
+  </script>
+</body>
+</html>
+

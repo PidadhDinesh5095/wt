@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Role Based Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #2193b0, #6dd5ed);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 8px 18px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-size: 14px;
+      color: #333;
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #2193b0;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #176e80;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .success {
+      color: green;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="role">Select Role</label>
+      <select id="role" required>
+        <option value="">--Select Role--</option>
+        <option value="Admin">Admin</option>
+        <option value="Student">Student</option>
+        <option value="Teacher">Teacher</option>
+      </select>
+
+      <label for="username">Email</label>
+      <input type="email" id="username" placeholder="Enter email" required>
+      <div id="emailError" class="error"></div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" required>
+      <div id="passwordError" class="error"></div>
+
+      <button type="submit">Login</button>
+      <div id="message"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+
+    
+    const validUsers = [
+      { role: "Admin", username: "admin@example.com", password: "Admin@123", redirect: "admin.php" },
+      { role: "Student", username: "student@example.com", password: "Student@123", redirect: "student.php" },
+      { role: "Teacher", username: "teacher@example.com", password: "Teacher@123", redirect: "teacher.php" }
+    ];
+
+   
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      emailError.textContent = "";
+      passwordError.textContent = "";
+      message.innerHTML = "";
+
+      const role = document.getElementById("role").value;
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      let valid = true;
+
+      // Email validation
+      if (!emailRegex.test(username)) {
+        emailError.textContent = "Invalid email format (e.g. user@example.com)";
+        valid = false;
+      }
+
+      // Password validation
+      if (!passwordRegex.test(password)) {
+        passwordError.textContent = "Password must be at least 8 chars, 1 uppercase, 1 number, 1 special character.";
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Check against valid users
+      const userFound = validUsers.find(
+        (u) => u.role === role && u.username === username && u.password === password
+      );
+
+      if (userFound) {
+        message.innerHTML = `<p class='success'>✅ Login successful as ${role}. Redirecting...</p>`;
+        setTimeout(() => {
+          window.location.href = userFound.redirect;
+        }, 1500); // Redirect after 1.5 sec
+      } else {
+        message.innerHTML = "<p class='error'>❌ Invalid credentials</p>";
+      }
+    });
+  </script>
+</body>
+</html>
